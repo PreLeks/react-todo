@@ -1,4 +1,5 @@
-import {memo} from 'react'
+import {memo, useContext} from 'react'
+import {TasksContext} from '../context/TasksContext'
 
 const TodoItem = (props) => {
     const {
@@ -6,15 +7,19 @@ const TodoItem = (props) => {
         id,
         title,
         isDone,
-        ref,
-        onDeleteTaskButtonClick,
-        onTaskCompleteChange,
     } = props
+
+    const {
+        firstIncompleteTaskRef,
+        firstIncompleteTaskId,
+        deleteTask,
+        toggleTaskComplete,
+    } = useContext(TasksContext)
 
     return (
         <li
             className={`todo-item ${className}`}
-            ref={ref}
+            ref={id === firstIncompleteTaskId ? firstIncompleteTaskRef : null}
         >
             <input
                 className="todo-item__checkbox"
@@ -22,7 +27,7 @@ const TodoItem = (props) => {
                 type="checkbox"
                 checked={isDone}
                 onChange={({target}) => {
-                    onTaskCompleteChange(id, target.checked)
+                    toggleTaskComplete(id, target.checked)
                 }}
             />
             <label
@@ -35,7 +40,7 @@ const TodoItem = (props) => {
                 className="todo-item__delete-button"
                 aria-label="Delete"
                 title="Delete"
-                onClick={() => onDeleteTaskButtonClick(id)}
+                onClick={() => deleteTask(id)}
             >
                 <svg
                     width="20"
