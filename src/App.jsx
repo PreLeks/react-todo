@@ -5,12 +5,12 @@ import TaskPage from './pages/TaskPage'
 const App = () => {
     const routes = {
         '/': TasksPage,
-        '/tasks/123': TaskPage,
+        '/tasks/:id': TaskPage,
         '*': () => <div>404 Страница не найдена</div>,
     }
 
     return (
-        <Router routes={routes} />
+        <Router routes={routes}/>
     )
 }
 
