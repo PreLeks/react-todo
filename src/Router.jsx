@@ -1,37 +1,22 @@
-import {useEffect, useState} from 'react'
-
-export const useRoute = () => {
-    const [path, setPath] = useState(window.location.pathname)
-
-    useEffect(() => {
-        const onLocationChange = () => {
-            setPath(window.location.pathname)
-        }
-
-        window.addEventListener('popstate', onLocationChange)
-
-        return () => {
-            window.removeEventListener('popstate', onLocationChange)
-        }
-    }, [])
-
-    return path
-}
+import {matchPath, useRoute} from './hooks/useRoute'
 
 const Router = (props) => {
     const {routes} = props
     const path = useRoute()
 
-    if (path.startsWith('/tasks/')) {
-        const id = path.replace('/tasks/', '')
-        const TaskPage = routes['/tasks/:id']
+    for (const route in routes) {
+        const params = matchPath(path, route)
 
-        return <TaskPage params={{id}}/>
+        if (params) {
+            const Page = routes[route]
+
+            return <Page params={params}/>
+        }
     }
 
-    const Page = routes[path] ?? routes['*']
+    const NotFound = routes['*']
 
-    return <Page/>
+    return <NotFound/>
 }
 
 export default Router
