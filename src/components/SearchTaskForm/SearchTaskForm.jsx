@@ -1,8 +1,10 @@
-import Field from './Field'
+import Field from '../Field/Field.jsx'
 import {useContext} from 'react'
-import {TasksContext} from '../context/TasksContext'
+import {TasksContext} from '../../context/TasksContext.js'
 
-const SearchTaskForm = () => {
+const SearchTaskForm = (props) => {
+    const {styles} = props
+
     const {
         searchQuery,
         setSearchQuery,
@@ -10,13 +12,13 @@ const SearchTaskForm = () => {
 
     return (
         <form
-            className="todo__form"
+            className={styles.form}
             onSubmit={(e) => {
                 e.preventDefault()
             }}
         >
             <Field
-                className="todo__field"
+                className={styles.field}
                 id="search-task"
                 label="Найти задачу"
                 type="search"
