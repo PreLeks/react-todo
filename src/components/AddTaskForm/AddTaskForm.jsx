@@ -1,7 +1,7 @@
-import Field from '../Field/Field.jsx'
-import Button from '../Button/Button.jsx'
+import Field from '../Field/Field'
+import Button from '../Button/Button'
 import {useContext, useState} from 'react'
-import {TasksContext} from '../../context/TasksContext.js'
+import {TasksContext} from '../../context/TasksContext'
 
 const AddTaskForm = (props) => {
     const {styles} = props

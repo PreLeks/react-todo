@@ -1,6 +1,6 @@
-import Field from '../Field/Field.jsx'
+import Field from '../Field/Field'
 import {useContext} from 'react'
-import {TasksContext} from '../../context/TasksContext.js'
+import {TasksContext} from '../../context/TasksContext'
 
 const SearchTaskForm = (props) => {
     const {styles} = props

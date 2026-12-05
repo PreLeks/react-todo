@@ -39,7 +39,7 @@
     background-color: var(--color-dark-2);
     border-color: var(--color-dark-2);
 
-    & + .todo-item__label {
+    & + .label {
       color: var(--color-gray-4);
       text-decoration: line-through;
     }

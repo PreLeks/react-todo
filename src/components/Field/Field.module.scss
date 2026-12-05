@@ -1,7 +1,7 @@
 .field {
   position: relative;
 
-  &:has(.field__input:not(:placeholder-shown)) .field__label {
+  &:has(.input:not(:placeholder-shown)) .label {
     color: var(--color-black);
     scale: 0.7;
     translate: -1.75em -2.6em;

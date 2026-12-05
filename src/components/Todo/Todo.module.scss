@@ -47,7 +47,7 @@
 }
 
 .list,
-.empty-message {
+.emptyMessage {
   &:empty {
     display: none;
   }
@@ -60,7 +60,7 @@
   row-gap: var(--todoListRowGap);
 }
 
-.empty-message {
+.emptyMessage {
   text-align: center;
   color: var(--color-gray-4);
 }
