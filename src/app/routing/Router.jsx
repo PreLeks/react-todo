@@ -1,4 +1,4 @@
-import {matchPath, useRoute} from '../../entities/todo/model/useRoute'
+import {matchPath, useRoute} from '@/entities/todo'
 
 const Router = (props) => {
     const {routes} = props

@@ -1,6 +1,5 @@
 import {memo, useContext} from 'react'
-import TodoItem from '../TodoItem/TodoItem'
-import {TasksContext} from '../../model/TasksContext'
+import {TasksContext, TodoItem} from '@/entities/todo'
 
 const TodoList = (props) => {
     const {styles} = props
