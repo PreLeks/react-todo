@@ -17,6 +17,8 @@ export const TasksProvider = (props) => {
         newTaskInputRef,
         searchQuery,
         setSearchQuery,
+        disappearingTaskId,
+        appearingTaskId,
     } = useTasks()
     const {
         firstIncompleteTaskRef,
@@ -39,6 +41,8 @@ export const TasksProvider = (props) => {
                 newTaskInputRef,
                 searchQuery,
                 setSearchQuery,
+                disappearingTaskId,
+                appearingTaskId,
             }}
         >
             {children}
