@@ -29,6 +29,7 @@ const TodoItem = (props) => {
             className={`
             ${styles.todoItem} 
             ${className} 
+            ${isDone ? styles.isDone : ''}
             ${disappearingTaskId === id ? styles.isDisappearing : ''}
             ${appearingTaskId === id ? styles.isAppearing : ''}
             `}
@@ -49,7 +50,11 @@ const TodoItem = (props) => {
             >
                 {title}
             </label>
-            <RouterLink to={`/tasks/${id}`} aria-label="Cтраница с описанием задачи">
+            <RouterLink
+                to={`/tasks/${id}`}
+                className={styles.taskLink}
+                aria-label="Cтраница с описанием задачи"
+            >
                 <span dangerouslySetInnerHTML={{__html: highlightedTitle}}/>
             </RouterLink>
             <button
