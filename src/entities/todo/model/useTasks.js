@@ -39,7 +39,6 @@ const useTasks = () => {
 
     const [tasks, dispatch] = useReducer(tasksReducer, [])
 
-    const [newTaskTitle, setNewTaskTitle] = useState('')
     const [searchQuery, setSearchQuery] = useState('')
     const [disappearingTaskId, setDisappearingTaskId] = useState(null)
     const [appearingTaskId, setAppearingTaskId] = useState(null)
@@ -75,7 +74,7 @@ const useTasks = () => {
             })
     }, [])
 
-    const addTask = useCallback((title) => {
+    const addTask = useCallback((title, callbackAfterAdding) => {
         const newTask = {
             title,
             isDone: false,
@@ -84,7 +83,7 @@ const useTasks = () => {
         tasksAPI.add(newTask)
             .then((addedTask) => {
                 dispatch({type: 'ADD', task: addedTask})
-                setNewTaskTitle('')
+                callbackAfterAdding()
                 setSearchQuery('')
                 newTaskInputRef.current.focus()
                 setAppearingTaskId(addedTask.id)
@@ -117,8 +116,6 @@ const useTasks = () => {
         deleteAllTasks,
         toggleTaskComplete,
         addTask,
-        newTaskTitle,
-        setNewTaskTitle,
         newTaskInputRef,
         searchQuery,
         setSearchQuery,
