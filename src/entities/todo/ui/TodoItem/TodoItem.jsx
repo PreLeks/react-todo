@@ -51,7 +51,7 @@ const TodoItem = (props) => {
                 {title}
             </label>
             <RouterLink
-                to={`/tasks/${id}`}
+                to={`tasks/${id}`}
                 className={styles.taskLink}
                 aria-label="Cтраница с описанием задачи"
             >
